@@ -414,6 +414,8 @@ class _SentimentScreenState extends State<SentimentScreen> {
                       ],
                     ),
                   ),
+                  const SizedBox(height: 16),
+                  _buildFeedbackRow(),
                 ],
 
                 // ===== Chi tiết xác suất =====
@@ -883,6 +885,28 @@ class _SentimentScreenState extends State<SentimentScreen> {
           ],
         );
       },
+    );
+  }
+
+  // Widget dòng phản hồi người dùng
+  Widget _buildFeedbackRow() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const Text(
+          'Kết quả này có chính xác không?',
+          style: TextStyle(color: Colors.white50, fontSize: 12, fontWeight: FontWeight.w500),
+        ),
+        const SizedBox(width: 8),
+        IconButton(
+          icon: const Icon(Icons.thumb_up_outlined, color: Colors.white60, size: 18),
+          onPressed: () {},
+        ),
+        IconButton(
+          icon: const Icon(Icons.thumb_down_outlined, color: Colors.white60, size: 18),
+          onPressed: () {},
+        ),
+      ],
     );
   }
 }
