@@ -131,10 +131,40 @@ class _SentimentScreenState extends State<SentimentScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Sentiment'),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
         centerTitle: true,
-        backgroundColor: Colors.blue.shade700,
-        foregroundColor: Colors.white,
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: AppTheme.primary.withOpacity(0.15),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: const Icon(Icons.analytics_rounded, color: AppTheme.primary, size: 20),
+            ),
+            const SizedBox(width: 10),
+            const Text(
+              'PhoBERT Sentiment',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+                letterSpacing: 0.5,
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings_outlined, color: Colors.white70),
+            onPressed: () {
+              _showApiSettingsDialog();
+            },
+          ),
+        ],
       ),
       body: AnimatedContainer(
         duration: const Duration(milliseconds: 500),
@@ -1078,4 +1108,7 @@ class _SentimentScreenState extends State<SentimentScreen> {
       ],
     );
   }
+
+  // Hiển thị hộp thoại cấu hình API
+  void _showApiSettingsDialog() {}
 }
