@@ -323,13 +323,41 @@ class _SentimentScreenState extends State<SentimentScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'Độ tin cậy: ${(_result!.confidence * 100).toStringAsFixed(1)}%',
-                    style: const TextStyle(
-                      fontSize: 15,
-                      color: Colors.white70,
-                      fontWeight: FontWeight.w500,
+                  const SizedBox(height: 16),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.04),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: Colors.white.withOpacity(0.08),
+                        width: 1,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            value: _result!.confidence,
+                            strokeWidth: 2.5,
+                            backgroundColor: Colors.white10,
+                            valueColor: AlwaysStoppedAnimation<Color>(_getSentimentColor()),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Text(
+                          'Độ tin cậy: ${(_result!.confidence * 100).toStringAsFixed(1)}%',
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: Colors.white90,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
