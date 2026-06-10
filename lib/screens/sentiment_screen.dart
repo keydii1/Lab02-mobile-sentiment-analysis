@@ -1110,5 +1110,100 @@ class _SentimentScreenState extends State<SentimentScreen> {
   }
 
   // Hiển thị hộp thoại cấu hình API
-  void _showApiSettingsDialog() {}
+  void _showApiSettingsDialog() {
+    final TextEditingController urlController =
+        TextEditingController(text: SentimentService.baseUrl);
+
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: AppTheme.cardBg,
+          title: const Row(
+            children: [
+              Icon(Icons.settings_ethernet_rounded, color: AppTheme.primary),
+              SizedBox(width: 10),
+              Text(
+                'Cấu hình API Server',
+                style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Nhập địa chỉ URL của backend Flask:',
+                style: TextStyle(color: Colors.white70, fontSize: 13),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: urlController,
+                style: const TextStyle(color: Colors.white, fontSize: 14),
+                decoration: InputDecoration(
+                  hintText: 'http://127.0.0.1:5001',
+                  hintStyle: TextStyle(color: Colors.white.withOpacity(0.3)),
+                  filled: true,
+                  fillColor: Colors.black.withOpacity(0.2),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    borderSide: const BorderSide(color: AppTheme.primary),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                ),
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                '💡 Gợi ý:\n• Android Emulator: http://10.0.2.2:5001\n• iOS / Web / Desktop: http://127.0.0.1:5001\n• Thiết bị thật: IP mạng LAN của máy tính.',
+                style: TextStyle(color: Colors.white38, fontSize: 11, height: 1.4),
+              ),
+            ],
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: const Text('Hủy', style: TextStyle(color: Colors.white50)),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                final input = urlController.text.trim();
+                if (input.isNotEmpty) {
+                  SentimentService.baseUrl = input;
+                  Navigator.of(context).pop();
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Đã cập nhật API Base URL thành:\n$input'),
+                      backgroundColor: AppTheme.cardBg,
+                      behavior: SnackBarBehavior.floating,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    ),
+                  );
+                }
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppTheme.primary,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              ),
+              child: const Text('Lưu'),
+            ),
+          ],
+        );
+      },
+    );
+  }
 }

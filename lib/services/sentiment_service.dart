@@ -38,7 +38,7 @@ class SentimentService {
   // Thiết bị thật: IP máy tính trong mạng LAN (ví dụ: 192.168.1.x)
   // Android Emulator: http://10.0.2.2:5001
   // iOS Simulator:    http://127.0.0.1:5001
-  static const String baseUrl = 'http://127.0.0.1:5001';
+  static String baseUrl = 'http://127.0.0.1:5001';
 
   Future<SentimentResult> analyzeSentiment(String text) async {
     try {
