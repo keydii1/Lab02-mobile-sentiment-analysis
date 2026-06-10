@@ -13,6 +13,7 @@ class SentimentScreen extends StatefulWidget {
 class _SentimentScreenState extends State<SentimentScreen> {
   final TextEditingController _textController = TextEditingController();
   final SentimentService _service = SentimentService();
+  final List<SentimentResult> _history = [];
 
   SentimentResult? _result;
   bool _isLoading = false;
@@ -109,6 +110,7 @@ class _SentimentScreenState extends State<SentimentScreen> {
       final result = await _service.analyzeSentiment(text);
       setState(() {
         _result = result;
+        _history.insert(0, result);
         _isLoading = false;
       });
     } catch (e) {
