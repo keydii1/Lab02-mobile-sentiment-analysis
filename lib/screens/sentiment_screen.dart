@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/sentiment_service.dart';
+import '../theme/app_theme.dart';
 
 class SentimentScreen extends StatefulWidget {
   const SentimentScreen({super.key});
@@ -16,18 +17,30 @@ class _SentimentScreenState extends State<SentimentScreen> {
   bool _isLoading = false;
   String? _errorMessage;
 
-  // Lấy màu nền theo sentiment (giống hình mẫu)
-  Color _getBackgroundColor() {
-    if (_result == null) return Colors.white;
+  // Lấy gradient nền theo sentiment (tối ưu tính thẩm mỹ)
+  Gradient _getBackgroundGradient() {
+    if (_result == null) return AppTheme.mainGradient;
     switch (_result!.sentiment) {
       case 'POS':
-        return Colors.green; // Tích cực → Xanh lá
+        return const LinearGradient(
+          colors: [Color(0xFF064E3B), Color(0xFF0F172A)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        );
       case 'NEG':
-        return Colors.red.shade800; // Tiêu cực → Đỏ đậm
+        return const LinearGradient(
+          colors: [Color(0xFF450A0A), Color(0xFF0F172A)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        );
       case 'NEU':
-        return Colors.blue.shade300; // Trung tính → Xanh dương nhạt
+        return const LinearGradient(
+          colors: [Color(0xFF1E3A8A), Color(0xFF0F172A)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        );
       default:
-        return Colors.white;
+        return AppTheme.mainGradient;
     }
   }
 
@@ -107,7 +120,9 @@ class _SentimentScreenState extends State<SentimentScreen> {
       ),
       body: AnimatedContainer(
         duration: const Duration(milliseconds: 500),
-        color: _getBackgroundColor(),
+        decoration: BoxDecoration(
+          gradient: _getBackgroundGradient(),
+        ),
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(20.0),
