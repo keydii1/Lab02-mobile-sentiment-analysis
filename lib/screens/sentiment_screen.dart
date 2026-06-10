@@ -336,19 +336,46 @@ class _SentimentScreenState extends State<SentimentScreen> {
 
                 // ===== Chi tiết xác suất =====
                 if (_result != null) ...[
-                  const SizedBox(height: 20),
-                  _buildProbabilityBar(
-                      'Tích cực (POS)',
-                      _result!.probabilities['POS']!,
-                      Colors.green),
-                  _buildProbabilityBar(
-                      'Tiêu cực (NEG)',
-                      _result!.probabilities['NEG']!,
-                      Colors.red),
-                  _buildProbabilityBar(
-                      'Trung tính (NEU)',
-                      _result!.probabilities['NEU']!,
-                      Colors.blue),
+                  const SizedBox(height: 24),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: AppTheme.cardBg.withOpacity(0.4),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: Colors.white.withOpacity(0.05),
+                        width: 1,
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'XÁC SUẤT CHI TIẾT',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white50,
+                            letterSpacing: 1.1,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        _buildProbabilityBar(
+                            'Tích cực (POS)',
+                            _result!.probabilities['POS']!,
+                            AppTheme.positive),
+                        _buildProbabilityBar(
+                            'Tiêu cực (NEG)',
+                            _result!.probabilities['NEG']!,
+                            AppTheme.negative),
+                        _buildProbabilityBar(
+                            'Trung tính (NEU)',
+                            _result!.probabilities['NEU']!,
+                            AppTheme.neutral),
+                      ],
+                    ),
+                  ),
                 ],
 
                 // ===== Văn bản đã tách từ =====
@@ -414,31 +441,56 @@ class _SentimentScreenState extends State<SentimentScreen> {
   // Widget thanh tiến trình xác suất
   Widget _buildProbabilityBar(String label, double value, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: 130,
-            child: Text(
-              label,
-              style: const TextStyle(color: Colors.white, fontSize: 13),
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                label,
+                style: const TextStyle(
+                  color: Colors.white90,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              Text(
+                '${(value * 100).toStringAsFixed(1)}%',
+                style: TextStyle(
+                  color: color,
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
           ),
-          Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(
-                value: value,
-                minHeight: 16,
-                backgroundColor: Colors.white30,
-                valueColor: AlwaysStoppedAnimation<Color>(color),
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Container(
+              height: 8,
+              width: double.infinity,
+              color: Colors.white.withOpacity(0.08),
+              alignment: Alignment.centerLeft,
+              child: AnimatedFractionallySizedBox(
+                duration: const Duration(milliseconds: 1000),
+                curve: Curves.easeOutCubic,
+                widthFactor: value,
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    gradient: LinearGradient(
+                      colors: [
+                        color.withOpacity(0.7),
+                        color,
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            '${(value * 100).toStringAsFixed(1)}%',
-            style: const TextStyle(color: Colors.white, fontSize: 13),
           ),
         ],
       ),
