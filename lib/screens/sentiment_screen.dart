@@ -556,11 +556,7 @@ class _SentimentScreenState extends State<SentimentScreen> {
                           ),
                         ),
                         TextButton.icon(
-                          onPressed: () {
-                            setState(() {
-                              _history.clear();
-                            });
-                          },
+                          onPressed: _showClearHistoryDialog,
                           icon: const Icon(Icons.delete_sweep_rounded, size: 16, color: Colors.white50),
                           label: const Text(
                             'Xóa sạch',
@@ -834,6 +830,59 @@ class _SentimentScreenState extends State<SentimentScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  // Hiển thị hộp thoại xác nhận xóa lịch sử
+  void _showClearHistoryDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: AppTheme.cardBg,
+          title: const Text(
+            'Xác nhận xóa',
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          ),
+          content: const Text(
+            'Bạn có chắc chắn muốn xóa toàn bộ lịch sử phân tích không?',
+            style: TextStyle(color: Colors.white70),
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: const Text('Hủy', style: TextStyle(color: Colors.white50)),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                setState(() {
+                  _history.clear();
+                });
+                Navigator.of(context).pop();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: const Text('Đã xóa sạch lịch sử phân tích!'),
+                    backgroundColor: AppTheme.cardBg,
+                    behavior: SnackBarBehavior.floating,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  ),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppTheme.negative,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              ),
+              child: const Text('Xóa sạch'),
+            ),
+          ],
+        );
+      },
     );
   }
 }
