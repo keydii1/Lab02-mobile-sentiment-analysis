@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../services/sentiment_service.dart';
 import '../theme/app_theme.dart';
 
@@ -321,32 +322,58 @@ class _SentimentScreenState extends State<SentimentScreen> {
                 // ===== Hiển thị Label =====
                 if (_result != null) ...[
                   const SizedBox(height: 20),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
-                    decoration: BoxDecoration(
-                      color: _getSentimentColor().withOpacity(0.12),
-                      borderRadius: BorderRadius.circular(30),
-                      border: Border.all(
-                        color: _getSentimentColor().withOpacity(0.4),
-                        width: 1.5,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: _getSentimentColor().withOpacity(0.1),
-                          blurRadius: 12,
-                          offset: const Offset(0, 4),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                        decoration: BoxDecoration(
+                          color: _getSentimentColor().withOpacity(0.12),
+                          borderRadius: BorderRadius.circular(30),
+                          border: Border.all(
+                            color: _getSentimentColor().withOpacity(0.4),
+                            width: 1.5,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: _getSentimentColor().withOpacity(0.1),
+                              blurRadius: 12,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    child: Text(
-                      _getSentimentLabel().toUpperCase(),
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: _getSentimentColor(),
-                        letterSpacing: 1.2,
+                        child: Text(
+                          _getSentimentLabel().toUpperCase(),
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: _getSentimentColor(),
+                            letterSpacing: 1.2,
+                          ),
+                        ),
                       ),
-                    ),
+                      const SizedBox(width: 8),
+                      IconButton(
+                        icon: const Icon(Icons.copy_all_rounded, color: Colors.white70),
+                        tooltip: 'Sao chép kết quả',
+                        onPressed: () {
+                          Clipboard.setData(
+                            ClipboardData(
+                              text: 'Văn bản: ${_result!.text}\nCảm xúc: ${_getSentimentLabel()}\nĐộ tin cậy: ${(_result!.confidence * 100).toStringAsFixed(1)}%',
+                            ),
+                          );
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: const Text('Đã sao chép kết quả phân tích!'),
+                              backgroundColor: AppTheme.cardBg,
+                              behavior: SnackBarBehavior.floating,
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                              duration: const Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 16),
                   Container(
