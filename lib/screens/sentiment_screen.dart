@@ -539,6 +539,8 @@ class _SentimentScreenState extends State<SentimentScreen> {
                 // ===== Lịch sử phân tích =====
                 if (_history.isNotEmpty) ...[
                   const SizedBox(height: 30),
+                  _buildHistoryStatsCard(),
+                  const SizedBox(height: 20),
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Row(
@@ -763,6 +765,75 @@ class _SentimentScreenState extends State<SentimentScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  // Widget hiển thị thẻ thống kê lịch sử
+  Widget _buildHistoryStatsCard() {
+    int total = _history.length;
+    int pos = _history.where((e) => e.sentiment == 'POS').length;
+    int neg = _history.where((e) => e.sentiment == 'NEG').length;
+    int neu = _history.where((e) => e.sentiment == 'NEU').length;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppTheme.cardBg.withOpacity(0.3),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: Colors.white.withOpacity(0.04),
+          width: 1,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'THỐNG KÊ LỊCH SỬ',
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.bold,
+              color: Colors.white50,
+              letterSpacing: 1.1,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              _buildStatItem('Tổng', total.toString(), Colors.white70),
+              _buildStatItem('Tích cực', pos.toString(), AppTheme.positive),
+              _buildStatItem('Tiêu cực', neg.toString(), AppTheme.negative),
+              _buildStatItem('Trung tính', neu.toString(), AppTheme.neutral),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Widget hiển thị từng chỉ số thống kê
+  Widget _buildStatItem(String label, String value, Color color) {
+    return Column(
+      children: [
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: color,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 11,
+            color: Colors.white50,
+          ),
+        ),
+      ],
     );
   }
 }
