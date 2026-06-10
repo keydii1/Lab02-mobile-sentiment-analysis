@@ -74,6 +74,21 @@ class _SentimentScreenState extends State<SentimentScreen> {
     }
   }
 
+  // Lấy màu sắc chủ đạo theo sentiment
+  Color _getSentimentColor() {
+    if (_result == null) return Colors.white;
+    switch (_result!.sentiment) {
+      case 'POS':
+        return AppTheme.positive;
+      case 'NEG':
+        return AppTheme.negative;
+      case 'NEU':
+        return AppTheme.neutral;
+      default:
+        return Colors.white;
+    }
+  }
+
   Future<void> _analyzeSentiment() async {
     final text = _textController.text.trim();
     if (text.isEmpty) {
@@ -243,9 +258,39 @@ class _SentimentScreenState extends State<SentimentScreen> {
 
                 // ===== Hiển thị Emoji =====
                 if (_result != null)
-                  Text(
-                    _getEmoji(),
-                    style: const TextStyle(fontSize: 80),
+                  TweenAnimationBuilder<double>(
+                    key: ValueKey(_result!.sentiment),
+                    duration: const Duration(milliseconds: 650),
+                    curve: Curves.elasticOut,
+                    tween: Tween<double>(begin: 0.0, end: 1.0),
+                    builder: (context, scale, child) {
+                      return Transform.scale(
+                        scale: scale,
+                        child: child,
+                      );
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.white.withOpacity(0.08),
+                        border: Border.all(
+                          color: _getSentimentColor().withOpacity(0.3),
+                          width: 2,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: _getSentimentColor().withOpacity(0.2),
+                            blurRadius: 20,
+                            spreadRadius: 2,
+                          ),
+                        ],
+                      ),
+                      child: Text(
+                        _getEmoji(),
+                        style: const TextStyle(fontSize: 64),
+                      ),
+                    ),
                   ),
 
                 // ===== Hiển thị Label =====
