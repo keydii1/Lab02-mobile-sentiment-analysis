@@ -900,11 +900,43 @@ class _SentimentScreenState extends State<SentimentScreen> {
         const SizedBox(width: 8),
         IconButton(
           icon: const Icon(Icons.thumb_up_outlined, color: Colors.white60, size: 18),
-          onPressed: () {},
+          onPressed: () {
+            ScaffoldMessenger.of(context).clearSnackBars();
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: const Row(
+                  children: [
+                    Icon(Icons.check_circle_outline, color: AppTheme.positive),
+                    SizedBox(width: 8),
+                    Text('Cảm ơn bạn đã phản hồi tích cực!'),
+                  ],
+                ),
+                backgroundColor: AppTheme.cardBg,
+                behavior: SnackBarBehavior.floating,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+            );
+          },
         ),
         IconButton(
           icon: const Icon(Icons.thumb_down_outlined, color: Colors.white60, size: 18),
-          onPressed: () {},
+          onPressed: () {
+            ScaffoldMessenger.of(context).clearSnackBars();
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: const Row(
+                  children: [
+                    Icon(Icons.info_outline, color: AppTheme.negative),
+                    SizedBox(width: 8),
+                    Text('Cảm ơn phản hồi! Chúng tôi sẽ cải thiện mô hình.'),
+                  ],
+                ),
+                backgroundColor: AppTheme.cardBg,
+                behavior: SnackBarBehavior.floating,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+            );
+          },
         ),
       ],
     );
