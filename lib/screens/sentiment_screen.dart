@@ -295,21 +295,41 @@ class _SentimentScreenState extends State<SentimentScreen> {
 
                 // ===== Hiển thị Label =====
                 if (_result != null) ...[
-                  const SizedBox(height: 10),
-                  Text(
-                    _getSentimentLabel(),
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                  const SizedBox(height: 20),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: _getSentimentColor().withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(30),
+                      border: Border.all(
+                        color: _getSentimentColor().withOpacity(0.4),
+                        width: 1.5,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: _getSentimentColor().withOpacity(0.1),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Text(
+                      _getSentimentLabel().toUpperCase(),
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: _getSentimentColor(),
+                        letterSpacing: 1.2,
+                      ),
                     ),
                   ),
-                  const SizedBox(height: 5),
+                  const SizedBox(height: 12),
                   Text(
                     'Độ tin cậy: ${(_result!.confidence * 100).toStringAsFixed(1)}%',
                     style: const TextStyle(
-                      fontSize: 16,
+                      fontSize: 15,
                       color: Colors.white70,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                 ],
