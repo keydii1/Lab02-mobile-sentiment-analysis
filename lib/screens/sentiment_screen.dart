@@ -101,6 +101,13 @@ class _SentimentScreenState extends State<SentimentScreen> {
       return;
     }
 
+    if (!SentimentService.baseUrl.startsWith('http://') && !SentimentService.baseUrl.startsWith('https://')) {
+      setState(() {
+        _errorMessage = 'Cấu hình URL máy chủ không hợp lệ (phải bắt đầu bằng http:// hoặc https://)';
+      });
+      return;
+    }
+
     setState(() {
       _isLoading = true;
       _errorMessage = null;
