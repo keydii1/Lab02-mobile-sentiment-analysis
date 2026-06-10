@@ -520,20 +520,56 @@ class _SentimentScreenState extends State<SentimentScreen> {
                   ),
                 ],
 
-                // ===== Hiển thị lỗi =====
+                // ===== Hiển thị Lỗi =====
                 if (_errorMessage != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 20),
                     child: Container(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: Colors.red.shade100,
-                        borderRadius: BorderRadius.circular(8),
+                        color: AppTheme.negative.withOpacity(0.15),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: AppTheme.negative.withOpacity(0.3),
+                          width: 1.5,
+                        ),
                       ),
-                      child: Text(
-                        _errorMessage!,
-                        style: TextStyle(color: Colors.red.shade800),
-                        textAlign: TextAlign.center,
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [
+                              const Icon(Icons.error_outline_rounded, color: AppTheme.negative, size: 24),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  _errorMessage!,
+                                  style: const TextStyle(
+                                    color: Colors.white90,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: TextButton.icon(
+                              onPressed: _analyzeSentiment,
+                              icon: const Icon(Icons.replay_rounded, size: 16, color: Colors.white),
+                              label: const Text(
+                                'Thử lại',
+                                style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold),
+                              ),
+                              style: TextButton.styleFrom(
+                                backgroundColor: AppTheme.negative.withOpacity(0.2),
+                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
