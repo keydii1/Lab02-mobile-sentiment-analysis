@@ -535,6 +535,141 @@ class _SentimentScreenState extends State<SentimentScreen> {
                       ),
                     ),
                   ),
+
+                // ===== Lịch sử phân tích =====
+                if (_history.isNotEmpty) ...[
+                  const SizedBox(height: 30),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'LỊCH SỬ PHÂN TÍCH',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white50,
+                            letterSpacing: 1.1,
+                          ),
+                        ),
+                        TextButton.icon(
+                          onPressed: () {
+                            setState(() {
+                              _history.clear();
+                            });
+                          },
+                          icon: const Icon(Icons.delete_sweep_rounded, size: 16, color: Colors.white50),
+                          label: const Text(
+                            'Xóa sạch',
+                            style: TextStyle(color: Colors.white50, fontSize: 12),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: _history.length,
+                    itemBuilder: (context, index) {
+                      final item = _history[index];
+                      Color badgeColor;
+                      String emoji;
+                      switch (item.sentiment) {
+                        case 'POS':
+                          badgeColor = AppTheme.positive;
+                          emoji = '😃';
+                          break;
+                        case 'NEG':
+                          badgeColor = AppTheme.negative;
+                          emoji = '☹️';
+                          break;
+                        default:
+                          badgeColor = AppTheme.neutral;
+                          emoji = '😐';
+                      }
+
+                      return Dismissible(
+                        key: ValueKey(item.hashCode),
+                        direction: DismissDirection.endToStart,
+                        background: Container(
+                          alignment: Alignment.centerRight,
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          decoration: BoxDecoration(
+                            color: Colors.red.shade900.withOpacity(0.5),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Icon(Icons.delete_forever_rounded, color: Colors.white),
+                        ),
+                        onDismissed: (direction) {
+                          setState(() {
+                            _history.removeAt(index);
+                          });
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: const Text('Đã xóa khỏi lịch sử'),
+                              behavior: SnackBarBehavior.floating,
+                              duration: const Duration(seconds: 1),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            ),
+                          );
+                        },
+                        child: Card(
+                          color: AppTheme.cardBg.withOpacity(0.4),
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: Colors.white.withOpacity(0.05),
+                              width: 1,
+                            ),
+                          ),
+                          margin: const EdgeInsets.symmetric(vertical: 6),
+                          child: ListTile(
+                            onTap: () {
+                              setState(() {
+                                _result = item;
+                                _textController.text = item.text;
+                              });
+                            },
+                            leading: Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: badgeColor.withOpacity(0.1),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Text(emoji, style: const TextStyle(fontSize: 18)),
+                            ),
+                            title: Text(
+                              item.text,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(color: Colors.white90, fontSize: 14),
+                            ),
+                            subtitle: Text(
+                              'Độ tin cậy: ${(item.confidence * 100).toStringAsFixed(1)}%',
+                              style: const TextStyle(color: Colors.white50, fontSize: 12),
+                            ),
+                            trailing: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: badgeColor.withOpacity(0.15),
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(color: badgeColor.withOpacity(0.3), width: 1),
+                              ),
+                              child: Text(
+                                item.sentiment,
+                                style: TextStyle(color: badgeColor, fontSize: 10, fontWeight: FontWeight.bold),
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
               ],
             ),
           ),
