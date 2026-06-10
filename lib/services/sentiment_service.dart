@@ -32,12 +32,7 @@ class SentimentResult {
 }
 
 class SentimentService {
-  // ⚠️ Đổi IP nếu chạy trên thiết bị thật
-  // Android Emulator: 10.0.2.2
-  // iOS Simulator / Desktop: localhost hoặc 127.0.0.1
-  // Thiết bị thật: IP máy tính trong mạng LAN (ví dụ: 192.168.1.x)
-  // Android Emulator: http://10.0.2.2:5001
-  // iOS Simulator:    http://127.0.0.1:5001
+  // Cấu hình Base URL (Có thể thay đổi động qua giao diện cài đặt trên AppBar)
   static String baseUrl = 'http://127.0.0.1:5001';
 
   Future<SentimentResult> analyzeSentiment(String text) async {
