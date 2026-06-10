@@ -1,30 +1,43 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:mobile_lab2/main.dart';
+import 'package:mobile_lab2/services/sentiment_service.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('SentimentResult Unit Tests', () {
+    test('should parse valid JSON successfully', () {
+      final json = {
+        'text': 'Món ăn này rất ngon',
+        'segmented_text': 'Món_ăn này rất ngon',
+        'sentiment': 'POS',
+        'confidence': 0.985,
+        'probabilities': {
+          'NEG': 0.005,
+          'POS': 0.985,
+          'NEU': 0.010,
+        }
+      };
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      final result = SentimentResult.fromJson(json);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+      expect(result.text, 'Món ăn này rất ngon');
+      expect(result.segmentedText, 'Món_ăn này rất ngon');
+      expect(result.sentiment, 'POS');
+      expect(result.confidence, 0.985);
+      expect(result.probabilities['POS'], 0.985);
+      expect(result.probabilities['NEG'], 0.005);
+      expect(result.probabilities['NEU'], 0.010);
+    });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    test('should handle missing fields with default values', () {
+      final json = <String, dynamic>{};
+      final result = SentimentResult.fromJson(json);
+
+      expect(result.text, '');
+      expect(result.segmentedText, '');
+      expect(result.sentiment, '');
+      expect(result.confidence, 0.0);
+      expect(result.probabilities['POS'], 0.0);
+      expect(result.probabilities['NEG'], 0.0);
+      expect(result.probabilities['NEU'], 0.0);
+    });
   });
 }
