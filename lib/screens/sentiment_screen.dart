@@ -194,6 +194,31 @@ class _SentimentScreenState extends State<SentimentScreen> {
                         maxLines: 3,
                         onChanged: (value) => setState(() {}),
                       ),
+                      const SizedBox(height: 8),
+                      const Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'Gợi ý mẫu thử:',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white50,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      SizedBox(
+                        width: double.infinity,
+                        child: Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            _buildSampleChip('Tích cực 😊', 'Món ăn ở đây ngon xuất sắc, phục vụ chu đáo!'),
+                            _buildSampleChip('Tiêu cực 😡', 'Sản phẩm lỗi nhiều, shop thái độ rất tệ.'),
+                            _buildSampleChip('Trung tính 😐', 'Hàng giao tạm được, chất lượng bình thường.'),
+                          ],
+                        ),
+                      ),
                       const SizedBox(height: 16),
 
                       // ===== Nút Submit =====
@@ -544,6 +569,35 @@ class _SentimentScreenState extends State<SentimentScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  // Widget phím gợi ý mẫu thử
+  Widget _buildSampleChip(String label, String value) {
+    return GestureDetector(
+      onTap: () {
+        _textController.text = value;
+        setState(() {});
+        _analyzeSentiment();
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: Colors.white.withOpacity(0.06),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: Colors.white.withOpacity(0.12),
+            width: 1,
+          ),
+        ),
+        child: Text(
+          label,
+          style: const TextStyle(
+            color: Colors.white70,
+            fontSize: 12,
+          ),
+        ),
       ),
     );
   }
