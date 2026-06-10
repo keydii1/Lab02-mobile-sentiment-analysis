@@ -1,17 +1,22 @@
-# mobile_lab2
+# 🌟 Vietnamese Sentiment Analysis Mobile App 🌟
 
-A new Flutter project.
+A cross-platform Flutter application integrated with a Python Flask backend serving a PhoBERT model (`wonrax/phobert-base-vietnamese-sentiment`) for high-accuracy Vietnamese sentiment classification.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## 🗺️ Project Roadmap & Enhancements
 
-A few resources to get you started if this is your first Flutter project:
+We are implementing a major UI/UX and functionality overhaul. Below is our development roadmap:
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+1. **🎨 Aesthetics & Themes**: Define modern curated color schemes, gradients, and custom components.
+2. **📝 Input Enhancements**: Character counters, limits, quick clear button, and validation.
+3. **⚡ Dynamic UI**: Soft glassmorphic containers, smooth animations, and interactive elements.
+4. **📊 Rich Data Visualization**: Interactive probability bar styling and confidence charts.
+5. **💡 Helper Tools**: Quick-test chips with preloaded sample sentences.
+6. **📜 History Tracking**: In-memory local history of recent analyses with statistics and filter options.
+7. **⚙️ Configuration**: Custom endpoint settings modal for API base URL configurations.
+8. **💬 User Engagement**: Feedback system (thumbs up/down) to grade sentiment predictions.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+*This roadmap is being actively implemented in 30 incremental commits.*
