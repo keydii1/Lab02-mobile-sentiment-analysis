@@ -144,13 +144,26 @@ class _SentimentScreenState extends State<SentimentScreen> {
                       // ===== Ô nhập văn bản =====
                       TextField(
                         controller: _textController,
+                        style: const TextStyle(color: Colors.white, fontSize: 15),
                         decoration: InputDecoration(
                           hintText: 'Nhập văn bản tiếng Việt...',
+                          hintStyle: TextStyle(color: Colors.white.withOpacity(0.4)),
                           filled: true,
-                          fillColor: Colors.white,
+                          fillColor: Colors.black.withOpacity(0.25),
+                          prefixIcon: const Icon(Icons.chat_bubble_outline, color: AppTheme.primary, size: 20),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
                           ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(color: Colors.white.withOpacity(0.15)),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: const BorderSide(color: AppTheme.primary, width: 1.5),
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                         ),
                         maxLines: 3,
                       ),
