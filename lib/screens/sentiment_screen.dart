@@ -284,6 +284,11 @@ class _SentimentScreenState extends State<SentimentScreen> {
                 ),
                 const SizedBox(height: 30),
 
+                // ===== Hướng dẫn sử dụng khi chưa có kết quả =====
+                if (_result == null) ...[
+                  _buildTutorialCard(),
+                ],
+
                 // ===== Hiển thị Emoji =====
                 if (_result != null)
                   TweenAnimationBuilder<double>(
@@ -973,6 +978,102 @@ class _SentimentScreenState extends State<SentimentScreen> {
               ),
             );
           },
+        ),
+      ],
+    );
+  }
+
+  // Widget hiển thị hướng dẫn sử dụng ban đầu
+  Widget _buildTutorialCard() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 40),
+      child: Column(
+        children: [
+          Icon(
+            Icons.chat_bubble_outline_rounded,
+            size: 64,
+            color: Colors.white.withOpacity(0.15),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Phân Tích Cảm Xúc Tiếng Việt',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: Colors.white.withOpacity(0.9),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Text(
+              'Nhập bình luận hoặc bài đánh giá bằng tiếng Việt để PhoBERT tự động phân tích thái độ của người viết.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13,
+                color: Colors.white.withOpacity(0.5),
+                height: 1.4,
+              ),
+            ),
+          ),
+          const SizedBox(height: 32),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.02),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: Colors.white.withOpacity(0.04),
+                width: 1,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildTutorialStep('1', 'Nhập hoặc chọn mẫu thử tiếng Việt bên trên.'),
+                const SizedBox(height: 12),
+                _buildTutorialStep('2', 'Nhấn nút phân tích để PhoBERT tính toán cảm xúc.'),
+                const SizedBox(height: 12),
+                _buildTutorialStep('3', 'Xem biểu đồ xác suất chi tiết và lưu lịch sử.'),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Widget hiển thị từng bước hướng dẫn
+  Widget _buildTutorialStep(String step, String text) {
+    return Row(
+      children: [
+        Container(
+          width: 24,
+          height: 24,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: AppTheme.primary.withOpacity(0.12),
+            shape: BoxShape.circle,
+            border: Border.all(color: AppTheme.primary.withOpacity(0.3), width: 1),
+          ),
+          child: Text(
+            step,
+            style: const TextStyle(
+              color: AppTheme.primary,
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            text,
+            style: const TextStyle(
+              color: Colors.white70,
+              fontSize: 13,
+            ),
+          ),
         ),
       ],
     );
