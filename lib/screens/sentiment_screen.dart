@@ -165,9 +165,19 @@ class _SentimentScreenState extends State<SentimentScreen> {
                           ),
                           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                           counterStyle: TextStyle(color: Colors.white.withOpacity(0.4), fontSize: 11),
+                          suffixIcon: _textController.text.isNotEmpty
+                              ? IconButton(
+                                  icon: const Icon(Icons.clear, color: Colors.white60, size: 18),
+                                  onPressed: () {
+                                    _textController.clear();
+                                    setState(() {});
+                                  },
+                                )
+                              : null,
                         ),
                         maxLength: 500,
                         maxLines: 3,
+                        onChanged: (value) => setState(() {}),
                       ),
                       const SizedBox(height: 16),
 
